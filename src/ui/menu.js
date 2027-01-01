@@ -4,7 +4,7 @@ import { MATCH_TYPES } from '../core/match.js';
 import { inspect, LIFTS, DRIVES } from '../core/spec.js';
 const ITEMS = [
   ['Vào sân', [['free', 'Tập tự do', 'không tính giờ'], ['solo', 'Solo Driving', '75 giây'], ['coding', 'Solo Coding', '75 giây'], ['alliance', 'Alliance 2 đấu 2', '20 + 120 giây']]],
-  ['Lập trình', [['paste', 'Dán code chạy tự động', 'khối, Python, C++'], ['block', 'Khối lệnh kéo thả', ''], ['py', 'Viết Python', ''], ['cpp', 'Viết C++', '']]],
+  ['Lập trình', [['path', 'Vẽ đường đi', 'chấm điểm trên sân'], ['paste', 'Dán code chạy tự động', 'khối, Python, C++'], ['block', 'Khối lệnh kéo thả', ''], ['py', 'Viết Python', ''], ['cpp', 'Viết C++', '']]],
   ['Khác', [['robot', 'Xưởng robot', 'tự tạo robot'], ['rules', 'Luật và cách tính điểm', '']]],
 ];
 const ABOUT = {
@@ -13,7 +13,7 @@ const ABOUT = {
   coding: 'Một robot ghi điểm trong 75 giây, chỉ chạy bằng chương trình. Không được lái tay.',
   alliance: 'Hai liên minh, mỗi bên hai robot: 20 giây tự động rồi 120 giây điều khiển. Bạn giữ vị trí R1, ba robot còn lại do AI lái và đổi được ở thẻ Trận đấu.',
 };
-export const HASH = { 'dan-code': 'paste', khoi: 'block', python: 'py', cpp: 'cpp', robot: 'robot', luat: 'rules', san: 'match' };
+export const HASH = { 'duong-di': 'path', 'dan-code': 'paste', khoi: 'block', python: 'py', cpp: 'cpp', robot: 'robot', luat: 'rules', san: 'match' };
 export class Menu {
   constructor(app) { this.app = app; this.root = $('#menu'); app.view.inset = () => { return !this.isOpen || innerWidth <= 860 ? 0 : $('#mnav').getBoundingClientRect().right; }; this.sel = null; $('#menuBtn').onclick = () => this.open(); addEventListener('keydown', e => this.key(e)); }
   get isOpen() { return !this.root.hidden; }
@@ -38,11 +38,11 @@ export class Menu {
     const list = el('div', { class: 'bots', role: 'radiogroup', 'aria-label': 'Chọn robot' }, all.map(r => { const cv = el('canvas', { 'aria-hidden': 'true' }); shots.push({ spec: r, cv }); return el('label', { class: 'bot', style: `--a:${r.accent}` }, el('input', { type: 'radio', name, value: r.id, checked: r.id === robot, onchange: () => { robot = r.id; now.textContent = r.name; } }), cv, el('span', { class: 'bt' }, el('b', { text: r.name }), el('small', { text: inspect(r).ok ? r.desc || 'Robot bạn tạo' : 'Chưa đạt kiểm định. Mở Xưởng robot để sửa.' }), el('span', { class: 'bs' }, el('span', { text: LIFTS[r.lift.type].name.replace(/ \(.*/, '') }), el('span', { text: `Nâng ${r.lift.hmax} inch` }), el('span', { text: DRIVES[r.drive.type].name.replace(/ \(.*/, '') })))); }),
       el('button', { class: 'bot new', onclick: () => this.to('robot') }, el('b', { text: 'Tự tạo robot' }), el('small', { text: 'Chọn khung, bánh, cơ cấu nâng và kẹp trong Xưởng robot. Robot đã lưu sẽ hiện ở đây.' })));
     const sel = (label, l, v) => { const s = el('select'); opts(s, l.map(x => [x, S[x]]), l.includes(v) ? v : l[0]); return [el('label', { class: 'fld' }, el('span', { text: label }), s), s]; }; let F = [], au, dr;
-    const progs = ['paste', 'block', 'py', 'cpp']; if (k === 'free') F = [[, dr] = sel('Điều khiển bằng', ['manual', 'ai', ...progs], q.driver)]; else if (k === 'solo') F = [[, dr] = sel('Điều khiển bằng', ['manual', 'ai'], q.driver)]; else if (k === 'coding') F = [[, au] = sel('Chương trình', ['ai', ...progs], q.auton)]; else F = [[, au] = sel('20 giây tự động', ['ai', ...progs, 'none'], q.auton), [, dr] = sel('120 giây điều khiển', ['manual', 'ai', ...progs], q.driver)];
+    const code = ['paste', 'block', 'py', 'cpp'], progs = ['path', ...code]; if (k === 'free') F = [[, dr] = sel('Điều khiển bằng', ['manual', 'ai', ...progs], q.driver)]; else if (k === 'solo') F = [[, dr] = sel('Điều khiển bằng', ['manual', 'ai'], q.driver)]; else if (k === 'coding') F = [[, au] = sel('Chương trình', ['ai', ...progs], q.auton)]; else F = [[, au] = sel('20 giây tự động', ['ai', ...progs, 'none'], q.auton), [, dr] = sel('120 giây điều khiển', ['manual', 'ai', ...code], q.driver)];
     void was; fill(p, el('button', { class: 'bk', text: 'Quay lại menu', onclick: () => this.pick(null) }), el('h2', { tabIndex: -1, text: MATCH_TYPES[k].name }), el('p', { text: ABOUT[k] }), list,
       el('div', { class: 'act' }, el('p', { class: 'now' }, el('span', { text: 'Robot đã chọn' }), now), F.map(x => x[0]), el('button', { class: 'pri big', text: 'Bắt đầu', onclick: () => {
         q.robot = robot; if (dr) q.driver = dr.value; if (au) q.auton = au.value; c.type = k; if (dr?.value === 'manual') for (const s in c.slots) if (s !== 'R1' && c.slots[s].driver === 'manual') c.slots[s].driver = 'ai'; a.autoSrc = null; this.cam = dr?.value === 'manual' && matchMedia('(min-width:861px)').matches && this.cam === 'audience' ? 'audience' : this.cam;
-        const need = [au?.value, dr?.value].includes('paste') && !a.paste.ready(); this.to(need ? 'paste' : 'match'); a.rebuild(); if (need) a.toast('Hãy dán chương trình trước, rồi bấm Chạy tự động'); else { a.m.start(); $('#cv').focus({ preventScroll: true }); }
+        const use = [au?.value, dr?.value], need = use.includes('paste') && !a.paste.ready() ? 'paste' : use.includes('path') && !a.path.pts.length ? 'path' : null; this.to(need || 'match'); a.rebuild(); if (need) a.toast(need === 'path' ? 'Hãy chấm vài điểm trên sân trước, rồi bấm Chạy thử' : 'Hãy dán chương trình trước, rồi bấm Chạy tự động'); else { a.m.start(); $('#cv').focus({ preventScroll: true }); }
       } }))); a.view.bots(shots);
   }
 }
