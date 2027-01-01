@@ -1,0 +1,5 @@
+// Chạy các bộ kiểm thử song song, mỗi bộ một tiến trình (tối đa 4 cùng lúc).
+import { spawn } from 'node:child_process'; import { readdirSync } from 'node:fs';
+const want = process.argv.slice(2), all = readdirSync('tests').filter(f => f.endsWith('.test.mjs') && (!want.length || want.some(w => f.includes(w)))); let bad = 0; const q = [...all];
+const one = f => new Promise(ok => { const t = Date.now(), p = spawn(process.execPath, ['tests/' + f]); let o = ''; p.stdout.on('data', d => (o += d)); p.stderr.on('data', d => (o += d)); const k = setTimeout(() => p.kill(), 110000); p.on('close', c => { clearTimeout(k); if (c !== 0) bad++; console.log(`\n== ${f}: ${c === 0 ? 'ĐẠT' : 'HỎNG'} (${((Date.now() - t) / 1000).toFixed(1)} s)\n` + o.trim().split('\n').slice(c === 0 ? -3 : -25).join('\n')); ok(); }); });
+await Promise.all(Array.from({ length: 4 }, async () => { while (q.length) await one(q.shift()); })); console.log(`\n${all.length - bad}/${all.length} bộ đạt`); process.exit(bad ? 1 : 0);

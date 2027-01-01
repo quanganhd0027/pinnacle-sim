@@ -1,0 +1,15 @@
+import { el } from './store.js';
+const T = (h, rows) => el('div', { class: 'scroll' }, el('table', {}, el('thead', {}, el('tr', {}, h.map(x => el('th', { text: x })))), el('tbody', {}, rows.map(r => el('tr', {}, r.map(c => el('td', { text: c }))))))), P = t => el('p', { text: t }), H = t => el('h3', { text: t }), L = (...x) => el('ul', {}, x.map(t => el('li', { text: t })));
+export const rules = () => [
+  H('Cách tính điểm'), T(['Mục', 'Solo (3.1)', 'Alliance (5.1)'], [
+    ['Cup trong chồng trên thảm, từ 2 cup, đứng thẳng, trong vùng liên minh', '1', '1'], ['Cup trên goal liên minh', '3', '3'], ['Cup trên goal trung lập', '7', '7 cho màu của pin cao nhất'], ['Cup trên goal trung tâm', '10', '10 cho màu của pin cao nhất'], ['Stack cap đúng màu', '4', '4, tối đa 2 mỗi đội'], ['Super stack: từ 3 cup, không lộ màu đối thủ', 'nhân đôi chồng', 'nhân đôi, tối đa 2 mỗi đội'], ['Roller đúng màu', '6 mỗi roller đỏ', '6'], ['Robot đỗ tại loader khi hết giờ', 'không có', '21']]),
+  P('Nửa pin chỉ tính là nhìn thấy khi nằm trong nửa cup trong suốt hoặc không bị che. Nửa pin nằm trong nửa cup xám hoặc trong goal thì không lộ màu.'),
+  H('Thời lượng'), L('Solo Driving và Solo Coding: 75 giây, một robot, tính điểm như đội đỏ.', 'Alliance: 20 giây tự động, sau đó 120 giây điều khiển.', '30 giây cuối trận Alliance: không được chạm phần sân đối thủ (5.3.6).'),
+  H('Điểm xếp hạng trận Alliance (5.5)'), L('Thắng 2 RP, hòa 1 RP.', 'ARP: hết tự động có từ 3 cup trên goal liên minh và ít nhất 1 roller, không phạm lỗi.', 'ERP: một chồng từ 5 cup, ít nhất 1 roller và 1 robot đỗ.'),
+  H('Lỗi được trọng tài ảo theo dõi'), L('3.3.3: làm pin hoặc cup văng khỏi sân.', '5.3.1: vào phần sân đối thủ khi tự động.', '5.3.4: gỡ quá một pinnacle cùng lúc khỏi goal trung lập hoặc trung tâm.', '5.3.5: tác động goal liên minh của đối thủ, thẻ đỏ.', '5.3.6: vào phần sân đối thủ trong 30 giây cuối.', '5.3.7: cản trở quá 4 giây.', 'Lỗi lặp lại của cùng đội: cảnh cáo, thẻ vàng, rồi thẻ đỏ (1.6).'),
+  H('Số đo nào là của sách luật, số đo nào là ước lượng'),
+  P('Lấy từ RECF Achieve: Pinnacle Game Manual v4.0 (27/12/2026): kích thước pin và cup, chiều cao ba loại goal, số lượng và vị trí vật thi đấu, AprilTag, băng trắng, thời gian, điểm, giới hạn robot.'),
+  P('Đo từ hình vẽ trong sách: kích thước ô thảm 23,4", đế goal 5,9", chiều dài roller 25,3", khung loader.'),
+  P('Ước lượng vì sách không ghi: chiều cao thành sân 11,5", độ cao trục roller, khối lượng pin và cup, hệ số ma sát, hình dạng chính xác bên trong goal và loader.'),
+  H('Khác với robot thật ở đâu'), L('Khung robot trượt và quay trên mặt phẳng, không lật được.', 'Pin và cup lồng nhau theo quy tắc khi thả trong phạm vi 1 inch, không mô phỏng ma sát giữa từng bề mặt.', 'Python và C++ chạy bằng bộ thông dịch viết riêng cho trang này: hỗ trợ phần ngôn ngữ và API VEXcode hay dùng, không phải toàn bộ.', 'Robot mẫu dựng theo các kiểu cơ cấu phổ biến, không phải bản sao CAD của một robot cụ thể.'),
+  P('Trang này do người dùng cá nhân làm để luyện tập, không thuộc RECF hay VEX Robotics. Khi có tranh chấp, hãy theo sách luật gốc.')];

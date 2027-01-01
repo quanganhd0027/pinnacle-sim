@@ -1,0 +1,13 @@
+// Hộp hỏi riêng của trang (không dùng prompt/confirm của trình duyệt vì có nơi chặn).
+import { el, fill } from './store.js';
+let d; const open = (title, body, ok, okText) => new Promise(res => { d ??= document.body.appendChild(el('dialog', { class: 'ask' })); let r = null; const form = el('form', { method: 'dialog', onsubmit: e => { e.preventDefault(); r = ok(); d.close(); } }, el('h2', { text: title }), body, el('div', { class: 'row' }, el('button', { class: 'pri', text: okText || 'Xong' }), el('button', { type: 'button', text: 'Hủy', onclick: () => d.close() }))); form.querySelectorAll('button')[form.querySelectorAll('button').length - 1].type = 'button'; fill(d, form); d.onclose = () => res(r); d.showModal(); form.querySelector('input')?.select(); });
+export const askText = (title, v = '') => { const i = el('input', { value: v, required: true, maxLength: 40, 'aria-label': title }); return open(title, i, () => i.value.trim() || null); };
+export const askYes = (title, text, yes) => open(title, el('p', { text }), () => true, yes);
+// Khối tự tạo: tên + các ô nhập
+export function askBlock(p) {
+  const name = el('input', { required: true, maxLength: 40, 'aria-label': 'Tên khối' }), rows = el('div', { class: 'args' }), KN = { n: 'Số', b: 'Đúng/sai', s: 'Chữ' }; let seq = Date.now();
+  const add = (k, n = '', id = 'a' + seq++) => { const r = el('div', { class: 'arg' }, el('span', { text: KN[k] }), el('input', { value: n, required: true, maxLength: 24, 'aria-label': `Tên ô ${KN[k]}` }), el('button', { type: 'button', text: 'Bỏ', onclick: () => r.remove() })); r.lastChild.type = 'button'; r.k = k; r.id_ = id; rows.append(r); return r; };
+  let txt = []; if (p) { let i = 0; for (const w of p.proccode.split(/(%[nbs])/)) { if (/^%[nbs]$/.test(w)) { add(w[1], p.argumentnames[i], p.argumentids[i]); i++; } else if (w.trim()) txt.push(w.trim()); } } name.value = txt.join(' ') || 'khối của tôi';
+  const btn = k => { const b = el('button', { text: 'Thêm ô ' + KN[k].toLowerCase(), onclick: () => add(k, { n: 'số', b: 'điều kiện', s: 'chữ' }[k] + (rows.children.length ? ' ' + (rows.children.length + 1) : '')).querySelector('input').select() }); b.type = 'button'; return b; };
+  return open(p ? 'Sửa khối' : 'Tạo khối', el('div', {}, el('label', { class: 'fld' }, el('span', { text: 'Tên khối' }), name), rows, el('div', { class: 'row' }, btn('n'), btn('b'), btn('s'))), () => { const a = [...rows.children]; return { proccode: [name.value.replace(/%/g, '').trim() || 'khối', ...a.map(r => '%' + r.k)].join(' '), argumentids: a.map(r => r.id_), argumentnames: a.map(r => r.querySelector('input').value.trim() || 'ô') }; });
+}

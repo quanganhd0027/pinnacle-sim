@@ -1,0 +1,4 @@
+import { initPhysics, DT } from '../src/core/sim.js'; import { Match } from '../src/core/match.js'; import { presetById } from '../src/core/spec.js'; import { aiFactory } from '../src/core/ai.js';
+await initPhysics(); const q = process.argv[2].split(',');
+const m = new Match({ type: 'alliance', robots: ['R1', 'R2', 'B1', 'B2'].map((s, i) => ({ slot: s, spec: { ...presetById(q[i]), team: `10${i}A` }, auton: aiFactory, driver: aiFactory })), autoLoad: { red: true, blue: true }, instant: true, autoResume: 0.5 }); m.start(); while (m.phase !== 'ended') m.step(); const r = m.result;
+console.log(q.join('+'), 'ĐỎ', r.red.total, 'XANH', r.blue.total, JSON.stringify(r.rp)); for (const c of ['red', 'blue']) console.log('   ', c, r[c].lines.map(l => `${l.label}=${l.pts}`).join('; ')); console.log('    fouls', r.fouls.map(f => `${f.slot}:${f.rule}:${f.card}`).join(' ') || 'không', m.log.filter(l => l.kind === 'error').map(l => l.text).join());

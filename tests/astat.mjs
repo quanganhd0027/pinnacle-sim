@@ -1,0 +1,5 @@
+import { initPhysics } from '../src/core/sim.js'; import { Match } from '../src/core/match.js'; import { presetById } from '../src/core/spec.js'; import { aiFactory } from '../src/core/ai.js';
+await initPhysics(); const q = process.argv[2].split(','), who = process.argv[3], lim = +process.argv[4] || 60;
+const m = new Match({ type: 'alliance', robots: ['R1', 'R2', 'B1', 'B2'].map((s, i) => ({ slot: s, spec: { ...presetById(q[i]), team: `10${i}A` }, auton: aiFactory, driver: aiFactory })), autoLoad: { red: true, blue: true }, instant: true, autoResume: 0.5 }); const st = {};
+m.sim.on(e => { if (e.robot?.slot?.startsWith(who)) console.log(m.elapsed.toFixed(1), e.robot.slot, e.type, e.goal?.id || '', e.count ?? '', e.nested ?? ''); });
+m.start(); while (m.phase !== 'ended' && m.elapsed < lim) { m.step(); for (const p of m.players) if (p.slot.startsWith(who)) { const s = m.phase + (p.ctl?.status || ''); if (s !== st[p.slot]) { st[p.slot] = s; const r = p.robot; console.log(m.elapsed.toFixed(1), p.slot, s, `x${r.x.toFixed(0)} z${r.z.toFixed(0)} hd${(r.heading * 57.3).toFixed(0)}`); } } }

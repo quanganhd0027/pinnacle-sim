@@ -1,0 +1,2 @@
+import { createServer } from 'node:http'; import { readFileSync } from 'node:fs';
+const port = +process.env.PORT || 4173; createServer((q, r) => { if (q.url.split('?')[0] !== '/') { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' }); r.end(readFileSync('pinnacle-sim.html')); }).listen(port, '127.0.0.1', () => console.log('http://localhost:' + port));

@@ -1,0 +1,14 @@
+{
+  "name": "pinnacle-sim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mô phỏng 3D không chính thức của RECF Achieve: Pinnacle 2026-2027 (Game Manual v4.0)",
+  "scripts": { "build": "node build.mjs", "test": "node tests/run.mjs", "serve": "node serve.mjs" },
+  "dependencies": {
+    "@codemirror/commands": "^6.11.2", "@codemirror/lang-cpp": "^6.0.3", "@codemirror/lang-python": "^6.2.1",
+    "@codemirror/language": "^6.13.1", "@codemirror/lint": "^6.9.8", "@codemirror/state": "^6.7.6", "@codemirror/view": "^6.44.5",
+    "@dimforge/rapier3d-compat": "^0.21.0", "@fontsource-variable/roboto": "^6.0.1", "blockly": "^13.5.1", "codemirror": "^6.0.2", "three": "^0.188.0"
+  },
+  "devDependencies": { "esbuild": "^0.28.2" }
+}

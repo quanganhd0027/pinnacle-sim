@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pinnacle Sim</title>
+<meta name="claude:search" content="Trình mô phỏng sân đấu 3D RECF Achieve: Pinnacle mùa 2026-27, không chính thức. Người chơi lái robot bằng bàn phím hoặc tay cầm, chạy chế độ tự động, lập trình bằng khối kéo thả, Python hoặc C++, và tự tạo robot. Giao diện sáng với sân đấu lớn bên trái, bảng tỉ số đỏ xanh ở trên. Còn gọi là robot simulator, field simulator, VEX V5 Override simulator.">
+<style>/*CSS*/</style>
+</head>
+<body>
+<header id="bar">
+  <div class="brand"><button id="menuBtn" title="Mở menu chính (Esc)"><svg viewBox="0 0 20 16" width="20" height="16" aria-hidden="true"><path d="M0 1.5h20M0 8h20M0 14.5h20" stroke="currentColor" stroke-width="2.6"/></svg>Menu</button><b>Pinnacle Sim</b></div>
+  <div id="board" role="status" aria-live="off">
+    <div class="sc red"><span id="nameR">Đỏ</span><b id="scR">0</b></div>
+    <div class="clk"><b id="clk">0:00</b><span id="phase">Sẵn sàng</span></div>
+    <div class="sc blue"><b id="scB">0</b><span id="nameB">Xanh</span></div>
+  </div>
+  <div class="ctl">
+    <button id="go" class="pri">Bắt đầu</button>
+    <button id="reset">Đặt lại</button>
+    <label class="spd"><span>Tốc độ</span><select id="speed"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+  </div>
+</header>
+<main id="main">
+  <section id="stage" aria-label="Sân đấu 3D">
+    <canvas id="cv" tabindex="0" aria-label="Khung nhìn 3D. Kéo để xoay, cuộn để phóng to"></canvas>
+    <div id="cams" role="group" aria-label="Góc nhìn"></div>
+    <div id="hud"></div>
+    <div id="keys"><button id="keysBtn" aria-expanded="false">Phím điều khiển</button><div id="keysBox" hidden></div></div>
+    <div id="pad" hidden><div id="stick" aria-label="Cần lái"><i></i></div><div class="pb"><button data-h="up">Nâng</button><button data-a="claw">Kẹp</button><button data-h="down">Hạ</button><button data-a="auto">Tầm goal</button><button data-a="flip">Lật</button><button data-h="roll">Roller</button></div></div>
+    <div id="toast" role="status"></div>
+    <div id="boot"><b>Đang dựng sân đấu…</b></div>
+  </section>
+  <aside id="dock" aria-label="Bảng điều khiển">
+    <nav id="tabs" role="tablist"></nav>
+    <div id="sub" role="group" aria-label="Cách lập trình" hidden></div>
+    <div id="panes">
+      <section data-p="match"></section>
+      <section data-p="paste" hidden></section>
+      <section data-p="block" hidden></section>
+      <section data-p="py" hidden></section>
+      <section data-p="cpp" hidden></section>
+      <section data-p="robot" hidden></section>
+      <section data-p="rules" hidden></section>
+    </div>
+  </aside>
+</main>
+<div id="menu" role="dialog" aria-modal="true" aria-labelledby="menuT" hidden><nav id="mnav"></nav><section id="mset" hidden></section></div>
+<dialog id="res" aria-labelledby="resT"></dialog>
+<script>/*JS*/</script>
+</body>
+</html>
