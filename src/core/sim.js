@@ -31,7 +31,7 @@ export class Sim {
   reset() {
     this.world?.free();
     const w = this.world = new RAPIER.World({ x: 0, y: -386, z: 0 });
-    w.timestep = DT; w.integrationParameters.lengthUnit = 39.37;
+    w.timestep = DT; w.integrationParameters.lengthUnit = 39.37; w.integrationParameters.normalizedPredictionDistance = 0.005; // mặc định 0.02 (0,8 inch) khiến goal đẩy robot khi chưa chạm
     this.owner = new Map(); this.robots = []; this.asms = new Map(); this.nextId = 1; this.time = 0;
     this.goals = Object.fromEntries(GOALS.map(g => [g.id, null]));
     this.loaders = Object.fromEntries(LOADERS.map(l => [l.id, { asm: null, pending: null }]));
